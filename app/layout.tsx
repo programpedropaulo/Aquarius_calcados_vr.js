@@ -1,13 +1,17 @@
-// app/layout.tsx
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap-icons/font/bootstrap-icons.css'
-import './globals.css'
-import BootstrapClient from './bootstrap.client'
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: 'Aquarius Calçados',
-  description: 'E-commerce'
-}
+// CSS global e libs (carregam uma vez só)
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "./globals.css";
+
+// Client component só para inicializar JS do Bootstrap
+import BootstrapClient from "./bootstrap.client";
+
+export const metadata: Metadata = {
+  title: "Aquarius Calçados",
+  description: "E-commerce Aquarius Calçados",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,5 +21,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
       </body>
     </html>
-  )
+  );
 }

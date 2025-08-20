@@ -1,11 +1,20 @@
-'use client'
-import { useEffect } from 'react'
+"use client";
 
-export default function BootstrapClient(): null {
+// Importa o bundle JS (tooltip, dropdown, modal, etc.)
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import { useEffect } from "react";
+
+export default function BootstrapClient() {
+  // Exemplo: habilitar tooltips globais (opcional)
   useEffect(() => {
-    // Tipos não importam aqui; o bundle do Bootstrap é JS puro
-    // @ts-expect-error módulo sem declarações de tipo
-    import('bootstrap/dist/js/bootstrap.bundle.min.js')
-  }, [])
-  return null
+    if (typeof window === "undefined") return;
+    // @ts-ignore
+    const tooltipTriggerList = Array.from(
+      document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    );
+    // @ts-ignore
+    tooltipTriggerList.forEach((el) => new window.bootstrap.Tooltip(el));
+  }, []);
+
+  return null;
 }

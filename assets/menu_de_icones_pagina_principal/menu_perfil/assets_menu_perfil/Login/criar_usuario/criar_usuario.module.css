@@ -1,0 +1,6 @@
+﻿.form { display: grid; gap: 12px; }
+.input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+.actions { display: flex; gap: 8px; }
+.btn { padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+.btnPrimary { border: none; background: #0ea5e9; color: #fff; }
+.error { color: #dc2626; font-size: 0.9rem; }
