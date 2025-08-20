@@ -1,26 +1,117 @@
-@import "tailwindcss";
+/* ==================== RESET ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* ==================== VARS ==================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gap-logo-divisor: 20px;  /* espaço entre logo e divisor */
+  --gap-divisor-menu: 30px;  /* espaço entre divisor e menu */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ==================== BASE ==================== */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  /* Fundo (coloque o arquivo em /public/pagina_principal/Imagens/...) */
+  background-image: url("/pagina_principal/Imagens/fundo-amadeirado.jpg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed; /* se der bug no mobile, troque para scroll */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==================== HEADER FIXO (20px abaixo) ==================== */
+.top-bar {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0 auto;
+
+  background-color: #f5f5dc;
+  border-bottom: 2px solid #e0d6b3;
+  box-shadow: 0 4px 8px rgba(0,0,0,.15);
+  z-index: 10;
+
+  display: flex;
+  justify-content: center;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Container interno do header */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* logo | menu | ícones */
+  width: 100%;
+  max-width: 1200px;
+  padding: 10px 20px;
+  gap: 20px;
+}
+
+/* Logo com respiro antes do divisor */
+.logo_aquarius {
+  height: 40px;
+  flex-shrink: 0;
+  margin-right: var(--gap-logo-divisor);
+}
+
+/* Divisor entre logo e menu */
+.divisor-logo-menu {
+  width: 2px;
+  height: 40px;
+  background-color: #c4b89b;
+  opacity: .6;
+  margin-right: var(--gap-divisor-menu);
+}
+
+/* Menu “colado” ao divisor */
+.menu {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.menu ul {
+  display: flex;
+  gap: 40px;               /* distância entre itens do menu */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+.menu li {
+  font-size: 18px;
+  font-weight: bold;
+  color: #5e4730;
+  cursor: pointer;
+  transition: transform .3s ease, color .3s ease, opacity .3s ease;
+}
+.menu li:hover { color: #2a1705; transform: scale(1.1); }
+
+/* Ícones do header */
+.header-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.header-icons img {
+  height: 24px; width: auto; cursor: pointer; opacity: .8;
+  transition: transform .2s, opacity .2s;
+}
+.header-icons img:hover { opacity: 1; transform: scale(1.1); }
+.divisor-linha-perfil {
+  width: 2px; height: 40px; background: #c4b89b; opacity: .6;
+}
+.perfil_do_usuario { height: 24px; border-radius: 50%; object-fit: cover; }
+
+/* Conteúdo (compensa header fixo + 20px) */
+.conteudo {
+  padding: 140px 40px 40px;
+  color: #e6d8b6;
+  text-align: center;
 }
